@@ -6,7 +6,7 @@ import pandas as pd
 st.set_page_config(page_title="Customer Churn Prediction")
 
 # Load Model
-model = joblib.load("models/churn_model.pkl")
+model = joblib.load("churn_model.pkl")
 
 # Title
 st.title("Customer Churn Prediction")
