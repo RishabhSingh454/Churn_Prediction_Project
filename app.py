@@ -13,13 +13,9 @@ st.title("Customer Churn Prediction")
 
 # Inputs
 credit_score = st.slider("Credit Score", 300, 900, 600)
-
 gender = st.selectbox("Gender", ["Male", "Female"])
-
 age = st.slider("Age", 18, 100, 35)
-
 tenure = st.slider("Tenure", 0, 10, 5)
-
 balance = st.slider(
     "Balance",
     min_value=0.0,
@@ -27,13 +23,9 @@ balance = st.slider(
     value=50000.0,
     step=1000.0
 )
-
 num_products = st.slider("Number of Products", 1, 4, 1)
-
 has_cr_card = st.selectbox("Has Credit Card", [0, 1])
-
 is_active = st.selectbox("Is Active Member", [0, 1])
-
 estimated_salary = st.slider(
     "Estimated Salary",
     min_value=0.0,
@@ -41,7 +33,6 @@ estimated_salary = st.slider(
     value=50000.0,
     step=1000.0
 )
-
 geography = st.selectbox(
     "Geography",
     ["France", "Germany", "Spain"]
