@@ -40,10 +40,11 @@ geography = st.selectbox(
 
 # Encoding
 gender = 1 if gender == "Male" else 0
+geo_france = 1 if geography == "France" else 0
 geo_germany = 1 if geography == "Germany" else 0
 geo_spain = 1 if geography == "Spain" else 0
 
-# DataFrame
+# DataFrame - Now strictly structured with 12 columns
 data = pd.DataFrame({
     "CreditScore": [credit_score],
     "Gender": [gender],
@@ -54,6 +55,7 @@ data = pd.DataFrame({
     "HasCrCard": [has_cr_card],
     "IsActiveMember": [is_active],
     "EstimatedSalary": [estimated_salary],
+    "Geography_France": [geo_france],
     "Geography_Germany": [geo_germany],
     "Geography_Spain": [geo_spain]
 })
@@ -62,7 +64,8 @@ data = pd.DataFrame({
 if st.button("Predict"):
     prediction = model.predict(data)[0]
 
-    if prediction == 1:
+    # Keras models return threshold probabilities (e.g., 0.65) instead of clean 0 or 1 integers
+    if prediction >= 0.5:
         st.error("⚠️ Customer is likely to Churn.")
     else:
         st.success("✅ Customer is Not likely to Churn.")
